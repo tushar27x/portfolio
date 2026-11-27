@@ -11,6 +11,16 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
+    companyName: "Galvix",
+    logoUrl: "/galvix.png",
+    position: "Software Engineer",
+    startDate: "Nov 2026",
+    endDate: "Present",
+    description: "",
+    responsibilities: [],
+    skills: []
+  },
+  {
     companyName: "Salescode.ai",
     logoUrl: "/salescode.png",
     position: "Software Engineer",

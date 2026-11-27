@@ -49,7 +49,7 @@ export default function ExperienceSection() {
                           alt={exp.companyName}
                           width={32}
                           height={32}
-                          className="opacity-80 grayscale group-hover:grayscale-0 transition-all duration-500"
+                          className={`transition-all duration-500 ${exp.endDate === "Present" ? "opacity-100" : "opacity-80 grayscale group-hover:grayscale-0"}`}
                         />
                         <div className="absolute -top-1 -right-1 w-3 h-3 bg-brand rounded-full blur-[2px] animate-pulse" />
                       </div>
@@ -71,7 +71,7 @@ export default function ExperienceSection() {
 
                 {/* Right: Content Card */}
                 <div className="md:col-span-9 relative">
-                   <div className="absolute top-0 left-[-35px] w-4 h-4 rounded-full border-2 border-brand bg-background z-20 hidden md:block group-hover:scale-125 transition-transform duration-300 shadow-[0_0_10px_hsl(var(--brand)/0.5)]" />
+                   <div className={`absolute top-0 left-[-35px] w-4 h-4 rounded-full border-2 border-brand z-20 hidden md:block group-hover:scale-125 transition-transform duration-300 ${exp.endDate === "Present" ? "bg-brand shadow-[0_0_14px_hsl(var(--brand)/0.9)]" : "bg-background shadow-[0_0_10px_hsl(var(--brand)/0.5)]"}`} />
                    
                    <div className="p-8 rounded-3xl border border-black/5 dark:border-white/10 bg-white/40 dark:bg-black/40 backdrop-blur-xl group-hover:border-brand/30 transition-all duration-500 shadow-xl dark:shadow-brand/5 relative overflow-hidden">
                       {/* Sub-decorative binary */}
@@ -87,9 +87,11 @@ export default function ExperienceSection() {
                            <div className="h-px w-full bg-gradient-to-r from-brand/30 to-transparent" />
                         </div>
 
-                        <p className="text-sm text-muted-foreground leading-relaxed font-mono italic">
-                          {'//'} {exp.description}
-                        </p>
+                        {exp.description && (
+                          <p className="text-sm text-muted-foreground leading-relaxed font-mono italic">
+                            {'//'} {exp.description}
+                          </p>
+                        )}
 
                         <div className="grid sm:grid-cols-1 gap-3 pt-2">
                           {exp.responsibilities.map((resp, i) => (
@@ -103,13 +105,13 @@ export default function ExperienceSection() {
                         </div>
 
                         {/* Tech Stack for this Role */}
-                        <div className="pt-4 flex flex-wrap gap-2">
+                        {exp.skills.length > 0 && <div className="pt-4 flex flex-wrap gap-2">
                           {exp.skills.map((skill, i) => (
                             <span key={i} className="text-[10px] font-mono px-2 py-1 bg-brand/5 border border-brand/10 text-brand rounded-md">
                               {skill}
                             </span>
                           ))}
-                        </div>
+                        </div>}
                       </div>
                    </div>
                 </div>
